@@ -22,7 +22,7 @@ class ActionProvider {
 
     try {
       const params: AxiosRequestConfig = {
-        baseURL: process.env.REACT_APP_BACKEND_URL,
+        baseURL: import.meta.env.REACT_APP_BACKEND_URL,
         method: 'GET',
         url: `/users/getuser/${storedData.userId}`,
         headers: {
@@ -156,14 +156,14 @@ class ActionProvider {
       console.log(result.data);
       return result.data as botResponse;
     } catch (error) {
-      console.log(error.message);
+      console.log(error instanceof Error ? error.message : String(error));
       return undefined;
     }
   }
 
   getParams = (textFromUser: string, userId: string, talkType: string) => {
     const params: AxiosRequestConfig = {
-      baseURL: process.env.REACT_APP_BACKEND_URL,
+      baseURL: import.meta.env.REACT_APP_BACKEND_URL,
       method: 'POST',
       url: '/botres/talk',
       data: {

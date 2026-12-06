@@ -2,6 +2,7 @@ import React from 'react';
 // @ts-ignore
 
 import Chatbot from 'react-chatbot-kit';
+import 'react-chatbot-kit/build/main.css';
 
 import config from '../chatbot/config';
 import MessageParser from '../chatbot/MessageParser';

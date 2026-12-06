@@ -9,7 +9,7 @@ const IdentityTable = () => {
 
   const fetchUsers = async () => {
     const params: AxiosRequestConfig = {
-      baseURL: process.env.REACT_APP_BACKEND_URL,
+      baseURL: import.meta.env.REACT_APP_BACKEND_URL,
       method: 'GET',
       url: '/users/sos'
     };

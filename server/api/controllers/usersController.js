@@ -3,7 +3,6 @@ const Token = require('../schemes/token');
 const PersQuiz = require('../schemes/persQuiz');
 
 const mongoose = require('mongoose');
-const { connect } = require('mongodb');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const crypto = require("crypto");

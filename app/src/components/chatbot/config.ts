@@ -1,4 +1,3 @@
-// @ts-ignore
 import { createChatBotMessage } from 'react-chatbot-kit';
 import { BotAvatar } from './BotAvatar';
 import { ShowOptions } from './showOptions';
@@ -6,8 +5,8 @@ const botName = 'Animo';
 
 const config = {
   initialMessages: [
-    createChatBotMessage(`Hi I'm ${botName}.`),
-    createChatBotMessage('I am here to talk with you.')
+    createChatBotMessage(`Hi I'm ${botName}.`, {}),
+    createChatBotMessage('I am here to talk with you.', {})
   ],
   botName: botName,
   state: {
@@ -28,7 +27,9 @@ const config = {
   widgets: [
     {
       widgetName: 'ShowOptions',
-      widgetFunc: (props: any) => ShowOptions(props)
+      widgetFunc: (props: any) => ShowOptions(props),
+      props: {},
+      mapStateToProps: []
     }
   ]
 };

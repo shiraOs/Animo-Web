@@ -5,7 +5,6 @@ import { useHttpClient } from '../../../shared/hooks/http-hook';
 import { AxiosRequestConfig } from 'axios';
 import LoadingSpinner from '../../../shared/UIElements/LoadingSpinner';
 import Input from '../../../shared/FormElements/Input';
-import queryString from 'query-string';
 
 const initialState = {
   Password: '',
@@ -34,13 +33,13 @@ const ResetPassword = (props: any) => {
   const handleSubmit = async (event: any) => {
     event.preventDefault();
     clearMessages();
-    const parsedQuery = queryString.parse(window.location.search);
+    const parsedQuery = new URLSearchParams(window.location.search);
     const params: AxiosRequestConfig = {
       method: 'PATCH',
       url: '/users/resetPassword',
       params: {
-        token: parsedQuery.token,
-        userId: parsedQuery.userId,
+        token: parsedQuery.get('token'),
+        userId: parsedQuery.get('userId'),
         password: Password
       }
     };

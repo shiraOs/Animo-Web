@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "start": "node my_server.js",
-    "dev": "nodemon my_server.js"
+    "dev": "node --watch my_server.js"
   },
   "keywords": [],
   "author": "",
@@ -13,10 +13,8 @@
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "express": "^4.17.1",
-    "jsonwebtoken": "^8.5.1",
-    "mongodb": "^3.6.8",
-    "mongoose": "^5.12.12",
-    "morgan": "^1.10.0",
-    "nodemon": "^2.0.7"
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^6.13.13",
+    "morgan": "^1.10.0"
   }
 }

@@ -19,7 +19,7 @@ const initialState = {
   '- Chat with more psychologists\n' +
   'And more\n' +
   'Please visit us, we are welcome you to be part of ANIMO!\n\n' +
-  `${process.env.REACT_APP_FRONTEND_URL}/signup\n\n` +
+  `${import.meta.env.REACT_APP_FRONTEND_URL}/signup\n\n` +
   'Regards\n' +
   'Animo Team'
 };
