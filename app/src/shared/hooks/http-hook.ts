@@ -4,11 +4,11 @@ import axios, { AxiosRequestConfig } from 'axios';
 
 export const useHttpClient = () => {
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState(undefined);
+  const [error, setError] = useState<string>();
   const [success, setSuccess] = useState(undefined);
 
   const sendRequest = useCallback(async (params: AxiosRequestConfig) => {
-    params.baseURL = process.env.REACT_APP_BACKEND_URL;
+    params.baseURL = import.meta.env.REACT_APP_BACKEND_URL;
     setIsLoading(true);
     clearMessages();
     try {
@@ -16,7 +16,10 @@ export const useHttpClient = () => {
       setSuccess(result.data.message);
       return result.data;
     } catch (error) {
-      setError(error?.response?.data?.message || "We have some internal issue, please try later");
+      const message = axios.isAxiosError<{ message?: string }>(error)
+        ? error.response?.data?.message
+        : undefined;
+      setError(message || "We have some internal issue, please try later");
       throw error;
     } finally {
       setIsLoading(false);

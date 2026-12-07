@@ -81,7 +81,7 @@ const AboutMe = () => {
         setDisabled(true);
       }
     } catch (err) {
-      setErrorMsg(err.message);
+      setErrorMsg(err instanceof Error ? err.message : String(err));
     }
   };
 
